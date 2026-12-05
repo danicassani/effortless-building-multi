@@ -14,7 +14,7 @@ Use JDK 25 from the repository root. The Gradle Wrapper provides Gradle 9.7.1.
 
 | Loader | Build command | Standalone artifact |
 | --- | --- | --- |
-| Forge 66.1.9 | `./gradlew :forge:build` | `forge/build/libs/effortlessbuilding-forge-26.3-4.3.jar` |
+| Forge 66.0.13 or later | `./gradlew :forge:build` | `forge/build/libs/effortlessbuilding-forge-26.3-4.3.jar` |
 | Fabric | `./gradlew :fabric:build` | `fabric/build/libs/effortlessbuilding-fabric-26.3-4.3.jar` |
 | NeoForge | `./gradlew :neoforge:build` | `neoforge/build/libs/effortlessbuilding-neoforge-26.3-4.3.jar` |
 
