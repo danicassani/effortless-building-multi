@@ -53,6 +53,11 @@ processResources {
             'java_version'                 : java_version
     ]
 
+    if (project.name == 'forge') {
+        expandProps.forge_version = forge_version
+        expandProps.forge_loader_version_range = forge_loader_version_range
+    }
+
     var jsonExpandProps = expandProps.collectEntries {
         key, value -> [(key): value instanceof String ? value.replace('\n', '\\\\n') : value]
     }
