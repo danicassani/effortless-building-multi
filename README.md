@@ -8,6 +8,49 @@ Many mods make it easier to break blocks, but not many focus on placing them. Ev
 
 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/effortless-building) | [Modrinth](https://modrinth.com/mod/effortless-building)
 
+## Build and install for Minecraft 26.3
+
+Use JDK 25 from the repository root. The Gradle Wrapper provides Gradle 9.7.1.
+
+| Loader | Build command | Standalone artifact |
+| --- | --- | --- |
+| Forge 66.1.9 | `./gradlew :forge:build` | `forge/build/libs/effortlessbuilding-forge-26.3-4.3.jar` |
+| Fabric | `./gradlew :fabric:build` | `fabric/build/libs/effortlessbuilding-fabric-26.3-4.3.jar` |
+| NeoForge | `./gradlew :neoforge:build` | `neoforge/build/libs/effortlessbuilding-neoforge-26.3-4.3.jar` |
+
+On Windows, use `gradlew.bat`. Install the JAR for your loader in the Minecraft
+instance's `mods` folder. For multiplayer, install the same mod version on both
+client and server. The Fabric build requires Fabric API. The Forge build runs on
+Forge without Fabric, NeoForge, or Applied Energistics 2.
+
+Use the standalone JAR for Forge. Forgix 2.0.0 combines the
+`META-INF/services` entries when merging all three binaries, so the resulting
+archive can select another loader's platform and network providers.
+
+Run a Forge development client with `./gradlew :forge:runClient` or a dedicated
+server with `./gradlew :forge:runServer`. Their working directories are
+`forge/runs/client` and `forge/runs/server`. Review the Minecraft EULA in the
+server working directory before starting a world.
+
+### Loader implementation
+
+- All loaders compile the shared building logic, validation, configuration,
+  packet types, and renderers from `common`. Each loader supplies its own
+  platform and network services.
+- Forge uses EventBus 7 for item registration and client/server lifecycle hooks.
+  It registers eight serverbound and three clientbound payloads in the play
+  phase through Forge's payload channel, using the existing codecs and
+  main-thread packet handlers.
+- Forge adds the HUD after the crosshair with `ForgeLayeredDraw`. A client-only
+  mixin submits 3D previews and modifier geometry at the end of
+  `LevelRenderer.submitFeatures`. Fabric uses its render collection event and
+  NeoForge uses its custom geometry event.
+- ForgeGradle applies the shared access transformer for menu construction.
+  Forge loads Mixin and MixinExtras. The AE2 API remains a compile-only
+  dependency for the shared integration. The published AE2 build for 26.3 in
+  this project targets NeoForge. Forge gameplay uses the normal inventory
+  path with AE2 absent.
+
 ## Build Modes
 <iframe width="638" height="358" src="https://www.youtube.com/embed/LmYSV4z1UbE?si=YOx8QcqLMOKWQXNl" title="YouTube video player" frameborder="0" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
